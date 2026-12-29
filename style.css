@@ -1,0 +1,487 @@
+/* COLOUR THEME */
+
+:root {
+    --olive: #526B45;
+    --cream: #FFF8E9;
+    --saffron: #D99A35;
+    --brown: #795548;
+    --sage: #DCE5D5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 55px 7%;
+}
+
+.page.active {
+    display: block;
+    animation: pageFade 0.8s ease;
+}
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* INTRODUCTION */
+
+#intro {
+    display: none;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background:
+        linear-gradient(rgba(35,50,30,0.62), rgba(35,50,30,0.65)),
+        url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1800')
+        center/cover;
+
+    color: white;
+    position: relative;
+}
+
+#intro.active {
+    display: flex;
+}
+
+.intro-content {
+    animation: introAppear 1.2s ease;
+}
+
+@keyframes introAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.small-heading {
+    color: var(--saffron);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 14px;
+}
+
+.intro-content h1 {
+    font-size: clamp(38px, 7vw, 75px);
+    letter-spacing: 3px;
+}
+
+.intro-content h1 span {
+    color: var(--saffron);
+}
+
+.intro-line {
+    height: 4px;
+    width: 90px;
+    background: var(--saffron);
+    margin: 20px auto;
+}
+
+.intro-content h2 {
+    font-size: clamp(20px, 3vw, 32px);
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.intro-content p:last-child {
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 35px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: 0.4;
+    }
+}
+
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h1 {
+    color: var(--olive);
+    font-size: clamp(25px, 4vw, 42px);
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.section-heading p:last-child {
+    font-size: 15px;
+}
+
+
+/* DESTINATION GRID */
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 115px;
+    gap: 18px;
+}
+
+/* MASONRY-STYLE CARD HEIGHTS */
+
+.destination-card:nth-child(1),
+.destination-card:nth-child(4),
+.destination-card:nth-child(6),
+.destination-card:nth-child(9) {
+    grid-row: span 3;
+}
+
+.destination-card:nth-child(2),
+.destination-card:nth-child(3),
+.destination-card:nth-child(5),
+.destination-card:nth-child(7),
+.destination-card:nth-child(8),
+.destination-card:nth-child(10) {
+    grid-row: span 2;
+}
+
+
+/* DESTINATION AND TRANSPORT CARDS */
+
+.destination-card,
+.transport-card {
+    min-height: 220px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+
+    background-image: var(--photo);
+    background-position: center;
+    background-size: cover;
+
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.destination-card:hover,
+.transport-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.destination-card::before,
+.transport-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        transparent 20%,
+        rgba(0,0,0,0.75)
+    );
+
+    transition: background 0.3s;
+}
+
+.card-overlay {
+    position: absolute;
+    bottom: 22px;
+    left: 22px;
+    right: 15px;
+
+    color: white;
+    z-index: 1;
+}
+
+.card-overlay h3 {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.card-overlay span {
+    font-size: 13px;
+}
+
+
+/* SELECTED CARD */
+
+.destination-card.selected,
+.transport-card.selected {
+    outline: 5px solid var(--saffron);
+    outline-offset: 3px;
+    transform: scale(0.97);
+}
+
+
+/* OTHERS CARD */
+
+.other-card {
+    background: var(--olive);
+    background-image: none;
+}
+
+.other-card::before {
+    background: linear-gradient(
+        135deg,
+        rgba(82,107,69,0.05),
+        rgba(0,0,0,0.28)
+    );
+}
+
+.other-card .card-overlay h3 {
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+
+/* TRANSPORT GRID */
+
+.transport-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+
+    max-width: 850px;
+    margin: auto;
+}
+
+.transport-card {
+    height: 270px;
+}
+
+.transport-card .card-overlay h3 {
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+
+/* BUTTONS */
+
+.main-button {
+    display: block;
+    margin: 45px auto 15px;
+    padding: 16px 55px;
+
+    background: var(--olive);
+    color: white;
+
+    border: none;
+    border-radius: 40px;
+
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.main-button:hover:not(:disabled) {
+    background: var(--saffron);
+    color: #2c2c2c;
+    transform: translateY(-3px);
+}
+
+.main-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* ENQUIRY PAGE */
+
+.enquiry-container {
+    max-width: 650px;
+    margin: auto;
+}
+
+#enquiryForm {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+
+    box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+}
+
+#enquiryForm label {
+    display: block;
+    margin: 20px 0 8px;
+
+    color: var(--olive);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+#enquiryForm input {
+    width: 100%;
+    padding: 15px;
+
+    border: 1px solid #ddd;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 14px;
+}
+
+#enquiryForm input:focus {
+    outline: 2px solid var(--saffron);
+}
+
+#enquiryForm input[readonly] {
+    background: var(--sage);
+    color: var(--brown);
+}
+
+.hidden {
+    display: none;
+}
+
+.send-button {
+    width: 100%;
+    margin-top: 35px;
+}
+
+
+/* CONTACT DETAILS */
+
+.contact-details {
+    text-align: center;
+    margin-top: 35px;
+    padding: 25px;
+
+    background: var(--sage);
+    border-radius: 15px;
+}
+
+.contact-details h3 {
+    color: var(--olive);
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.contact-details p {
+    font-size: 14px;
+}
+
+.phone-numbers {
+    margin-top: 18px;
+}
+
+.phone-numbers p {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--brown);
+    margin: 8px;
+}
+
+
+/* THANK YOU PAGE */
+
+#thankyou {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background:
+        linear-gradient(rgba(50,75,40,0.65), rgba(50,75,40,0.65)),
+        url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1800')
+        center/cover;
+
+    color: white;
+}
+
+#thankyou.active {
+    display: flex;
+}
+
+.thankyou-content h1 {
+    font-size: clamp(45px, 9vw, 85px);
+    letter-spacing: 5px;
+    animation: introAppear 1.2s ease;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+
+    .destination-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 110px;
+    }
+
+    .destination-card {
+        min-height: 220px;
+    }
+}
+
+
+@media (max-width: 550px) {
+
+    .page {
+        padding: 40px 5%;
+    }
+
+    .destination-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+        gap: 20px;
+    }
+
+    .destination-card,
+    .destination-card:nth-child(n) {
+        grid-row: auto;
+        min-height: 240px;
+    }
+
+    .transport-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .transport-card {
+        height: 230px;
+    }
+
+    #enquiryForm {
+        padding: 23px;
+    }
+
+    .section-heading h1 {
+        font-size: 26px;
+    }
+}
